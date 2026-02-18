@@ -1,0 +1,294 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Desmah ✦</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;800&display=swap');
+
+:root { --main-pink:#ff0054; }
+
+body,html{
+margin:0;
+padding:0;
+width:100%;
+height:100%;
+overflow:hidden;
+background:#000;
+font-family:'Montserrat',sans-serif;
+color:white;
+perspective:1500px;
+}
+
+/* STAR BACKGROUND */
+#canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:1;
+}
+
+/* 3D STAGE */
+#stage{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+transform-style:preserve-3d;
+z-index:5;
+}
+
+/* CAROUSEL */
+.carousel{
+position:relative;
+width:170px;
+height:240px;
+transform-style:preserve-3d;
+animation:rotateOrbit 25s linear infinite;
+}
+
+@keyframes rotateOrbit{
+from{ transform:rotateY(0deg);}
+to{ transform:rotateY(360deg);}
+}
+
+/* PHOTO CARDS */
+.photo-card{
+position:absolute;
+width:100%;
+height:100%;
+border:3px solid white;
+border-radius:12px;
+overflow:hidden;
+cursor:pointer;
+transition:0.8s;
+box-shadow:0 0 30px rgba(255,0,84,0.6);
+}
+
+.photo-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.photo-card.expanded{
+transform:rotateY(0deg) translateZ(400px) scale(1.6) !important;
+z-index:5000;
+box-shadow:0 0 80px #ff0054;
+}
+
+.p1{ transform:rotateY(0deg) translateZ(260px);}
+.p2{ transform:rotateY(120deg) translateZ(260px);}
+.p3{ transform:rotateY(240deg) translateZ(260px);}
+
+/* CENTER INTRO */
+.center-content{
+position:relative;
+z-index:100;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+}
+
+.name-heading{
+font-family:'Dancing Script',cursive;
+font-size:4.5rem;
+background:linear-gradient(to right,#ff0054,#ffbd00,#ff0054);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+background-size:200% auto;
+animation:rainbow 3s linear infinite;
+}
+
+@keyframes rainbow{
+to{ background-position:200% center;}
+}
+
+button{
+padding:18px 45px;
+font-size:1.2rem;
+background:#ff0054;
+color:white;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-weight:800;
+margin-top:25px;
+box-shadow:0 0 25px #ff0054;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* ✨ TRANSPARENT MESSAGE BOARD (NO BLUR) */
+#letter{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:rgba(0,0,0,0.5); /* transparent but clear */
+color:white;
+width:85%;
+max-width:420px;
+padding:30px;
+border-radius:20px;
+z-index:1000;
+text-align:center;
+box-shadow:0 0 60px #ff0054;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+font-size:22px;
+animation:fall 4s linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{ transform:translateY(-20px); opacity:1;}
+100%{ transform:translateY(100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div id="stage">
+<div class="carousel" id="carousel">
+
+<div class="photo-card p1" onclick="expandPhoto(this)">
+<img src="photo1.jpg">
+</div>
+
+<div class="photo-card p2" onclick="expandPhoto(this)">
+<img src="photo2.jpg">
+</div>
+
+<div class="photo-card p3" onclick="expandPhoto(this)">
+<img src="photo3.jpg">
+</div>
+
+</div>
+</div>
+
+<div class="center-content" id="ui">
+<h1 class="name-heading">Desmah</h1>
+<button onclick="startEverything()">PRESS ME ❤️</button>
+</div>
+
+<div id="letter">
+<h2 style="font-family:'Dancing Script'; color:#ff0054;">Desmah…</h2>
+<div id="message" style="margin:15px 0;"></div>
+<button onclick="finalConfession()">PRESS ME ❤️</button>
+</div>
+
+<audio id="music" loop>
+<source src="yourmusic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* STAR EFFECT */
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let stars=[];
+
+function initStars(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+stars=Array(120).fill().map(()=>({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*1.5,
+v:Math.random()*0.5
+}));
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(255,120,160,0.9)";
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+s.y-=s.v;
+if(s.y<0) s.y=canvas.height;
+});
+requestAnimationFrame(draw);
+}
+
+initStars();
+draw();
+
+/* MESSAGE TEXT */
+const shortMessage="Desmah… this isn’t just a random website. I built this because when someone is rare, you don’t send basic messages — you create moments. You have a calm strength, a soft heart, and a light that stands out without even trying. Being around you feels different… in the best way. I don’t just admire you — I respect you. And I would truly love the chance to be more than just a friend. Not rushed. Not pressured. Just real. ✦";
+
+function startEverything(){
+document.getElementById('ui').style.display='none';
+document.getElementById('letter').style.display='block';
+
+const music=document.getElementById('music');
+music.volume=0.7;
+music.play().catch(()=>{});
+
+let i=0;
+function type(){
+if(i<shortMessage.length){
+document.getElementById('message').innerHTML+=shortMessage.charAt(i);
+i++;
+setTimeout(type,35);
+}
+}
+type();
+}
+
+function finalConfession(){
+document.getElementById('letter').innerHTML=`
+<h2 style="font-family:'Dancing Script'; color:#ff0054;">Desmah…</h2>
+<p>
+I’m not asking for forever right now.<br>
+I’m just asking for a chance.<br>
+A real one.<br><br>
+Because I believe something beautiful could grow here.
+</p>
+<p style="font-weight:800; color:#ff0054;">— Ivan ✦</p>
+`;
+
+for(let i=0;i<25;i++){
+setTimeout(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),4000);
+},i*150);
+}
+}
+
+function expandPhoto(el){
+const expanded=el.classList.contains('expanded');
+document.querySelectorAll('.photo-card').forEach(p=>p.classList.remove('expanded'));
+if(!expanded){
+el.classList.add('expanded');
+document.getElementById('carousel').style.animationPlayState='paused';
+}else{
+document.getElementById('carousel').style.animationPlayState='running';
+}
+}
+</script>
+
+</body>
+</html>
